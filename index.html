@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Version 29.0 — Locked</title>
+
+<style>
+body {
+  background:#0d1117;
+  color:#c9d1d9;
+  font-family: monospace;
+  padding:20px;
+  
+}
+
+.center {
+  text-align:center;
+  margin-top:15vh;
+}
+
+input {
+  background:#161b22;
+  border:1px solid #30363d;
+  color:#c9d1d9;
+  padding:10px;
+  margin-top:15px;
+  width:220px;
+}
+
+button {
+  margin-top:10px;
+  padding:10px 20px;
+  background:#238636;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+
+.hidden {
+  display:none;
+}
+
+.emoji {
+  position:absolute;
+  animation: float 6s infinite;
+  font-size:24px;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  50% {transform: translateY(-20px);}
+  100% {transform: translateY(0);}
+}
+
+pre {
+  white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING EMOJIS -->
+<div class="emoji" style="top:10%;left:20%;">🎉</div>
+<div class="emoji" style="top:30%;left:70%;">💻</div>
+<div class="emoji" style="top:60%;left:40%;">✨</div>
+<div class="emoji" style="top:80%;left:10%;">😏</div>
+
+<!-- LOCK SCREEN -->
+<div id="lock" class="center">
+  <h1>🔒 ACCESS LOCKED</h1>
+  <h2>Make a birthday wish… 🎂</h2>
+  <p>Restricted build. Roku only.</p>
+  <input id="key" placeholder="Enter Digital Key">
+  <br>
+  <button onclick="unlock()">UNLOCK</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- TEASER -->
+<div id="teaser" class="center hidden">
+  <h1>Decrypting… ⏳</h1>
+  <p>Version 29.0 loading</p>
+  <p id="countdown">5</p>
+</div>
+
+<!-- FULL PROFILE -->
+<div id="profile" class="hidden">
+<pre>
+┌─[ ACCESS LOG ]─────────────────────────────
+│ USER       : Roku
+│ ALIAS      : Flirtini 🍸
+│ STATUS     : Dangerous charm detected
+│ ACCESS     : GRANTED 😏
+└───────────────────────────────────────────
+
+┌─[ BUILD INFO ]────────────────────────────
+│ VERSION    : 29.0
+│ MOOD       : CONFIDENT 😎
+│ STABILITY  : Questionable but impressive
+└───────────────────────────────────────────
+
+┌─[ QUICK OBSERVATIONS ]────────────────────
+│ - Happy Birthday, Roku! 🎉🥳
+│ - Smiles a lot 😏 (dimples doing the most)
+│ - Walks like you're debugging life 🚶🏽‍♂️
+│ - Sleeps like it’s optional 💤❌
+│ - Flirty mode : ON 💅🏽
+│ - Shoulder movement : AUTOMATIC
+└───────────────────────────────────────────
+
+┌─[ 🌿 GREEN CONFUSION ]────────────────────
+│ Coriander 🌿 -> smells like “nope”
+│ Smoke     🌿 -> smells insane
+│ Both green.
+│ You choose chaos.
+│ I don’t get it. (But I know who I’m talking to 😌)
+└───────────────────────────────────────────
+
+┌─[ ⚠️ CAUTION: TOO MUCH SMOKE ]────────────
+│ Maybe… slow it down 😅💨
+│ Chaos is fun, but health > vibes
+└───────────────────────────────────────────
+
+┌─[ PERSONALITY MODES ]─────────────────────
+│ CONFIDENCE    : ON 😎
+│ STRESS        : ON (pretends it’s not)
+│ LYING MODE    : Sometimes (self-defense)
+│ NEW-YEAR-ME   : Reinstalled yearly 📆
+└───────────────────────────────────────────
+
+┌─[ CORE FEATURE ]──────────────────────────
+│ Cursing enabled 😅
+│ Core system behavior
+│ Patch recommended (seriously)
+└───────────────────────────────────────────
+
+┌─[ 🔥 HIDDEN FEATURE UNLOCKED ]────────────
+│ Hidden talent discovered 😜
+│ Found manually.
+│ Yeah (I know you know it 😜)
+└───────────────────────────────────────────
+
+┌─[ 👁️ STARE WARNING ]─────────────────────
+│ That stare 🥶
+│ Effective
+│ Slightly illegal
+└───────────────────────────────────────────
+
+┌─[ FINAL STATUS ]──────────────────────────
+│ No fixing today
+│ No quitting today
+│ Just vibes
+│
+│ Version 29.0 running
+│ Still chaotic
+│ Still charming
+│ Still Flirtini 🍸
+│
+│ PS: Being tech is difficult 🤖💀
+└───────────────────────────────────────────
+
+┌─[ 💾 FINAL COMMIT ]───────────────────────
+│ Cheers to a code you can’t break 🥂
+│ This took more than one commit…
+│ And yeah — you’re welcome 😏
+└───────────────────────────────────────────
+</pre>
+</div>
+
+<script>
+const KEY = "FLIRTINI29";
+
+function unlock() {
+  const input = document.getElementById("key").value;
+  if (input === KEY) {
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("teaser").classList.remove("hidden");
+    let count = 5;
+    const timer = setInterval(() => {
+      count--;
+      document.getElementById("countdown").innerText = count;
+      if (count === 0) {
+        clearInterval(timer);
+        document.getElementById("teaser").classList.add("hidden");
+        document.getElementById("profile").classList.remove("hidden");
+      }
+    }, 1000);
+  } else {
+    document.getElementById("error").innerText = "Access denied. Nice try 😌";
+  }
+}
+</script>
+
+</body>
+</html>
